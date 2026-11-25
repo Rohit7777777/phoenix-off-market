@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Commercial property research and an interactive map for Phoenix, Arizona.">
+  <title>Phoenix Off Market</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> Phoenix Off Market</a>
+    <div class="top-actions">
+      <button id="demo" class="text-button" type="button" hidden>Show demo</button>
+      <button id="import-button" class="import-button" type="button">Import research <span aria-hidden="true">↗</span></button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div class="location">PHOENIX, ARIZONA</div>
+      <h1 id="title">Commercial opportunities</h1>
+      <p>Screen low-rate purchases against recorded loan, tax, and ownership evidence.</p>
+    </section>
+    <div class="data-banner">
+      <span id="mode" class="mode">Demo data</span>
+      <span id="dataset-note">Fictional parcels and evidence</span>
+      <span id="error" role="alert"></span>
+    </div>
+    <section class="workspace" aria-label="Property research workspace">
+      <div class="results-panel">
+        <div class="filters">
+          <label for="search">Search properties</label>
+          <input type="search" id="search" placeholder="Address, owner, or parcel number">
+          <div class="filter-row">
+            <label>Property type<select id="type"><option value="">All types</option></select></label>
+            <label>Listing status<select id="listing">
+              <option value="research">Exclude active listings</option>
+              <option value="checked">No listing found</option>
+              <option value="unknown">Needs listing check</option>
+              <option value="all">All statuses</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="results-header"><h2>Ranked parcels</h2><span id="count" aria-live="polite"></span></div>
+        <ul id="results" class="results"></ul>
+      </div>
+      <div class="map-panel">
+        <div class="map-header"><h2>Property map</h2><button type="button" id="reset-map">Reset view</button></div>
+        <div id="map" tabindex="0" role="region" aria-label="Phoenix map. Use arrow keys to pan and plus or minus to zoom.">
+          <div id="tiles" aria-hidden="true"></div>
+          <div id="pins"></div>
+          <div class="map-controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          </div>
+          <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+        </div>
+        <article id="details" class="details" aria-label="Selected property"></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

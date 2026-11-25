@@ -1,0 +1,157 @@
+import { demo } from "./demo.mjs";
+import { evidenceTypes, rankDataset, validateDataset } from "./model.mjs";
+import { createMap } from "./map.mjs";
+
+const id = value => document.getElementById(value);
+const search = id("search");
+const type = id("type");
+const listing = id("listing");
+const results = id("results");
+const details = id("details");
+const fileInput = id("import-file");
+const map = createMap(id("map"), id("tiles"), id("pins"), apn => select(apn));
+const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const listingLabels = { listed: "Active listing", not_found: "No listing found", unknown: "Needs listing check" };
+let ranked = [];
+let visible = [];
+let selected;
+let importGeneration = 0;
+
+function node(tag, content, className = "") {
+  const element = document.createElement(tag);
+  if (content !== undefined) element.textContent = content;
+  if (className) element.className = className;
+  return element;
+}
+
+function sourceLink(url, title) {
+  const link = node("a", title, "source");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderDetails(row) {
+  details.replaceChildren();
+  if (!row) {
+    details.append(node("p", "Select a parcel to see ownership and evidence."));
+    return;
+  }
+  details.append(node("h3", row.address));
+  const fields = node("dl", undefined, "detail-grid");
+  for (const [label, value] of [
+    ["Owner of record", row.owner], ["Parcel number", row.apn], ["Property type", row.type],
+    ["Purchase date", row.acquisition.date], ["Listing status", listingLabels[row.listing]],
+    ["Research score", row.score + " / 100"],
+  ]) {
+    const field = node("div");
+    field.append(node("dt", label), node("dd", value));
+    fields.append(field);
+  }
+  details.append(fields, sourceLink(row.parcelSource, "Parcel source"), node("h4", "Why it ranks here"));
+  const reasons = node("ul");
+  for (const { points, title, item } of row.reasons) {
+    const reason = node("li", title + " (+" + points + ")");
+    reason.append(node("p", item.note, "detail-note"), sourceLink(item.source, "Source checked " + item.observedOn));
+    reasons.append(reason);
+  }
+  details.append(reasons.children.length ? reasons : node("p", "No qualifying pressure signals in the supplied evidence.", "detail-note"));
+  details.append(node("p", "The score prioritizes research. Owner intent and sale probability are unknown.", "detail-note"));
+  details.append(node("h4", "Record checks"));
+  const checks = node("ul");
+  for (const [kind, info] of Object.entries(evidenceTypes)) {
+    const item = row.latest.get(kind);
+    const check = node("li", info.label + " · " + (item ? item.status.replaceAll("_", " ") : "no record supplied"));
+    if (item) {
+      if (item.eventDate) check.append(node("span", " · " + item.eventDate, "detail-note"));
+      check.append(node("span", " · "), sourceLink(item.source, "Checked " + item.observedOn));
+    }
+    checks.append(check);
+  }
+  details.append(checks, node("h4", "Transfer history"));
+  const history = node("ul");
+  for (const sale of [...row.sales].sort((a, b) => b.date.localeCompare(a.date))) {
+    const item = node("li", sale.date + " · " + sale.seller + " → " + sale.buyer
+      + (sale.price === null ? "" : " · " + currency.format(sale.price)) + " · ");
+    item.append(sourceLink(sale.source, "Transfer source"));
+    history.append(item);
+  }
+  details.append(history);
+}
+
+function select(apn, focusMap = false) {
+  selected = apn;
+  for (const button of results.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.apn === selected));
+  }
+  const row = visible.find(property => property.apn === selected);
+  map.show(visible, selected, focusMap);
+  renderDetails(row);
+}
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const option = listing.value;
+  visible = ranked.filter(row => (!type.value || row.type === type.value)
+    && (option === "all" || (option === "research" && row.listing !== "listed")
+      || (option === "checked" && row.listing === "not_found") || row.listing === option)
+    && [row.address, row.owner, row.apn].some(value => value.toLowerCase().includes(query)));
+  id("count").textContent = visible.length + (visible.length === 1 ? " parcel" : " parcels");
+  results.replaceChildren();
+  for (const row of visible) {
+    const item = node("li", undefined, "result");
+    const button = node("button");
+    button.type = "button";
+    button.dataset.apn = row.apn;
+    const score = node("span", row.score, "score");
+    score.setAttribute("aria-label", "Research score " + row.score + " out of 100");
+    button.append(node("span", row.address, "address"), score,
+      node("span", row.type + " · " + listingLabels[row.listing], "result-meta"),
+      node("span", row.reasons[0]?.title ?? "No qualifying pressure signals", "reason-preview"));
+    button.addEventListener("click", () => select(row.apn, true));
+    item.append(button);
+    results.append(item);
+  }
+  if (!visible.length) results.append(node("li", "No parcels match these filters.", "empty"));
+  select(visible.some(row => row.apn === selected) ? selected : visible[0]?.apn);
+}
+
+function load(dataset, isDemo = false) {
+  if (!isDemo) validateDataset(dataset);
+  ranked = rankDataset(dataset);
+  selected = undefined;
+  search.value = "";
+  listing.value = "research";
+  type.replaceChildren(new Option("All types", ""));
+  for (const value of [...new Set(ranked.map(row => row.type))].sort()) type.add(new Option(value, value));
+  id("mode").textContent = isDemo ? "Demo data" : "Local research";
+  id("dataset-note").textContent = (isDemo ? "Fictional parcels and evidence" : "Imported records") + " · Snapshot " + dataset.asOf;
+  id("error").textContent = "";
+  id("demo").hidden = isDemo;
+  map.show([]);
+  map.reset();
+  render();
+}
+
+id("import-button").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", async () => {
+  const [file] = fileInput.files;
+  if (!file) return;
+  const generation = ++importGeneration;
+  fileInput.value = "";
+  try {
+    const dataset = JSON.parse(await file.text());
+    if (generation === importGeneration) load(dataset);
+  } catch (error) {
+    if (generation === importGeneration) id("error").textContent = "Import failed. " + error.message;
+  }
+});
+id("demo").addEventListener("click", () => { importGeneration++; load(demo, true); });
+id("zoom-in").addEventListener("click", () => map.zoom(1));
+id("zoom-out").addEventListener("click", () => map.zoom(-1));
+id("reset-map").addEventListener("click", () => map.reset());
+search.addEventListener("input", render);
+type.addEventListener("change", render);
+listing.addEventListener("change", render);
+load(demo, true);
