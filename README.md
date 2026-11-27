@@ -4,7 +4,7 @@ A local commercial property research tool for the City of Phoenix. The map start
 
 ## Run it on Windows
 
-Open PowerShell in this folder and run:
+Double-click `index.html` to open the map directly. To use a local web server instead, open PowerShell in this folder and run:
 
 ```powershell
 python scripts/serve.py
@@ -65,6 +65,6 @@ Scores are an explainable research priority from 0 to 100. The weights and revie
 
 ## Learning the code
 
-Start with `scripts/import_records.py` to see how CSVs and geography connect, then `src/model.mjs` for the screening rules. `src/app.mjs` handles interactions and explains each score. `src/map.mjs` places parcel coordinates on map tiles. Run the scoring regression checks with `node --test`.
+Start with `scripts/import_records.py` to see how CSVs and geography connect, then `src/model.mjs` for the screening rules. `src/app.mjs` handles interactions and explains each score. `src/map.mjs` places parcel coordinates on map tiles. After editing any source module, run `python scripts/build_browser.py` to refresh the browser script. Run the scoring regression checks with `node --test`.
 
 When deploying, serve `index.html` and `src/` as static assets. Keep real research files outside the deployed directory. The sample data is the only dataset bundled with the application.

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 class AppHandler(SimpleHTTPRequestHandler):
     files = {
-        "/", "/index.html", "/src/styles.css", "/src/app.mjs",
+        "/", "/index.html", "/src/styles.css", "/src/app.mjs", "/src/browser.js",
         "/src/map.mjs", "/src/model.mjs", "/src/demo.mjs",
     }
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mjs": "text/javascript"}
