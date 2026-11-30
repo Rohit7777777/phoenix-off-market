@@ -154,6 +154,57 @@ const demo = {
     ],
   })),
 };
+// Pin locations are bounding-box centers of APN-matched Maricopa County GIS polygons.
+const pilotSales = [
+  {
+    "apn": "10402006A",
+    "address": "20 S 48TH AVE",
+    "sale_month": "2021-03",
+    "price": 2500000,
+    "deed": "210302526",
+    "area": 27140,
+    "year": "1980",
+    "psf": 92.11,
+    "lat": 33.447257,
+    "lon": -112.16322
+  },
+  {
+    "apn": "10440008",
+    "address": "5125 W WATKINS ST",
+    "sale_month": "2020-06",
+    "price": 3165040,
+    "deed": "200501063",
+    "area": 22500,
+    "year": "2020",
+    "psf": 140.67,
+    "lat": 33.425316,
+    "lon": -112.169901
+  },
+  {
+    "apn": "10441032",
+    "address": "2401 S 49TH AVE",
+    "sale_month": "2020-12",
+    "price": 2050000,
+    "deed": "210211314",
+    "area": 19012,
+    "year": "1988",
+    "psf": 107.83,
+    "lat": 33.425653,
+    "lon": -112.164528
+  },
+  {
+    "apn": "10442024C",
+    "address": "4625 W WATKINS ST",
+    "sale_month": "2019-11",
+    "price": 4619698,
+    "deed": "190917705",
+    "area": 44832,
+    "year": "2019",
+    "psf": 103.04,
+    "lat": 33.425554,
+    "lon": -112.158514
+  }
+];
 const tileSize = 256;
 const tileUrl = "https://tile.openstreetmap.org";
 const phoenix = { lat: 33.515, lon: -112.078, zoom: 11 };
@@ -259,9 +310,9 @@ function createMap(element, tiles, pins, onSelect) {
 
   return {
     zoom: changeZoom,
-    reset() {
-      zoom = phoenix.zoom;
-      center = project(phoenix.lat, phoenix.lon, zoom);
+    reset(view = phoenix) {
+      zoom = view.zoom;
+      center = project(view.lat, view.lon, zoom);
       render();
     },
     show(properties, selectedApn, focus = false) {
@@ -279,8 +330,8 @@ function createMap(element, tiles, pins, onSelect) {
         const marker = document.createElement("button");
         marker.type = "button";
         marker.className = "pin";
-        marker.textContent = row.score;
-        marker.setAttribute("aria-label", row.address + ", research score " + row.score);
+        marker.textContent = row.markerLabel ?? row.score;
+        marker.setAttribute("aria-label", row.address + ", " + (row.role ?? ("research score " + row.score)));
         marker.addEventListener("click", () => onSelect(row.apn));
         markers.set(row.apn, marker);
         pins.append(marker);
@@ -302,6 +353,12 @@ const fileInput = id("import-file");
 const map = createMap(id("map"), id("tiles"), id("pins"), apn => select(apn));
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const listingLabels = { listed: "Active listing", not_found: "No listing found", unknown: "Needs listing check" };
+let historical = false;
+const pilotView = { lat: 33.4363, lon: -112.1642, zoom: 13 };
+const caseRows = pilotSales.map((sale, index) => ({
+  ...sale, role: index ? "Comparable " + index : "Subject",
+  markerLabel: index ? "C" + index : "S",
+}));
 let ranked = [];
 let visible = [];
 let selected;
@@ -329,6 +386,18 @@ function renderDetails(row) {
     return;
   }
   details.append(node("h3", row.address));
+  if (historical) {
+    details.append(node("p", row.role + " · " + row.sale_month + " · APN " + row.apn),
+      node("p", currency.format(row.price) + " sold · " + row.area.toLocaleString("en-US") + " sq ft · $" + row.psf.toFixed(2) + "/sq ft"),
+      node("p", "Built " + row.year + " · County deed number " + row.deed),
+      node("p", "Current owner, listing status and financial pressure have not been verified.", "detail-note"));
+    for (const [label, url] of [
+      ["Sales Affidavits", "https://data-maricopa.opendata.arcgis.com/datasets/f3484c72a938497286adc4e5de7e9963/about"],
+      ["Commercial Master", "https://data-maricopa.opendata.arcgis.com/datasets/12ce08cf4d264f9d97bb7ef4d6eb9944/about"],
+      ["Parcel geometry", "https://gis.maricopa.gov/arcgis/rest/services/IndividualService/Parcel/MapServer/1/query?where=" + encodeURIComponent("APN='" + row.apn + "'") + "&outFields=APN&outSR=4326&f=pjson"],
+    ]) details.append(sourceLink(url, label), document.createTextNode("  "));
+    return;
+  }
   const fields = node("dl", undefined, "detail-grid");
   for (const [label, value] of [
     ["Owner of record", row.owner], ["Parcel number", row.apn], ["Property type", row.type],
@@ -383,7 +452,7 @@ function select(apn, focusMap = false) {
 function render() {
   const query = search.value.trim().toLowerCase();
   const option = listing.value;
-  visible = ranked.filter(row => (!type.value || row.type === type.value)
+  visible = historical ? caseRows.filter(row => [row.address, row.apn, row.role].some(value => value.toLowerCase().includes(query))) : ranked.filter(row => (!type.value || row.type === type.value)
     && (option === "all" || (option === "research" && row.listing !== "listed")
       || (option === "checked" && row.listing === "not_found") || row.listing === option)
     && [row.address, row.owner, row.apn].some(value => value.toLowerCase().includes(query)));
@@ -394,11 +463,16 @@ function render() {
     const button = node("button");
     button.type = "button";
     button.dataset.apn = row.apn;
+    if (historical) {
+      button.append(node("span", row.address, "address"), node("span", row.markerLabel, "score"),
+        node("span", row.sale_month + " · " + currency.format(row.price) + " · $" + row.psf.toFixed(2) + "/sq ft", "reason-preview"));
+    } else {
     const score = node("span", row.score, "score");
     score.setAttribute("aria-label", "Research score " + row.score + " out of 100");
     button.append(node("span", row.address, "address"), score,
       node("span", row.type + " · " + listingLabels[row.listing], "result-meta"),
       node("span", row.reasons[0]?.title ?? "No qualifying pressure signals", "reason-preview"));
+    }
     button.addEventListener("click", () => select(row.apn, true));
     item.append(button);
     results.append(item);
@@ -407,8 +481,41 @@ function render() {
   select(visible.some(row => row.apn === selected) ? selected : visible[0]?.apn);
 }
 
+function setMode(useHistorical) {
+  historical = useHistorical;
+  id("pilot").hidden = historical;
+  id("research-filters").hidden = historical;
+  id("pricing-summary").hidden = !historical;
+  id("results-title").textContent = historical ? "Subject and comparables" : "Ranked parcels";
+  id("title").textContent = historical ? "Warehouse pricing study" : "Commercial opportunities";
+  id("subtitle").textContent = historical ? "Historical sale prices in Phoenix ZIP 85043." : "Screen low-rate purchases against recorded loan, tax, and ownership evidence.";
+  search.placeholder = historical ? "Address, parcel number, or role" : "Address, owner, or parcel number";
+}
+
+function loadPilot() {
+  importGeneration++;
+  setMode(true);
+  id("demo").hidden = false;
+  id("mode").textContent = "Historical sales";
+  id("dataset-note").textContent = "Four county transactions · Records reviewed November 29, 2026";
+  id("error").textContent = "";
+  const [subject, ...comps] = caseRows;
+  const rates = comps.map(sale => sale.price / sale.area).sort((a, b) => a - b);
+  const estimate = subject.area * rates[1];
+  const error = (estimate / subject.price - 1) * 100;
+  id("pricing-summary").replaceChildren(node("h2", "20 S 48th Ave · March 2021"),
+    node("p", "Estimated " + currency.format(estimate) + " · Sold for " + currency.format(subject.price) + " · Estimate " + error.toFixed(1) + "% above sale price"),
+    node("p", "We used the median price per square foot of three earlier sales in the same ZIP and occupancy class, selected by similarity in floor area. Excluding the largest comparable raises the estimate to $3.37 million. Current county floor areas may differ from those at sale.", "detail-note"));
+  search.value = "";
+  selected = subject.apn;
+  map.show([]);
+  map.reset(pilotView);
+  render();
+}
+
 function load(dataset, isDemo = false) {
   if (!isDemo) validateDataset(dataset);
+  setMode(false);
   ranked = rankDataset(dataset);
   selected = undefined;
   search.value = "";
@@ -440,9 +547,10 @@ fileInput.addEventListener("change", async () => {
 id("demo").addEventListener("click", () => { importGeneration++; load(demo, true); });
 id("zoom-in").addEventListener("click", () => map.zoom(1));
 id("zoom-out").addEventListener("click", () => map.zoom(-1));
-id("reset-map").addEventListener("click", () => map.reset());
+id("reset-map").addEventListener("click", () => map.reset(historical ? pilotView : undefined));
 search.addEventListener("input", render);
 type.addEventListener("change", render);
 listing.addEventListener("change", render);
-load(demo, true);
+id("pilot").addEventListener("click", loadPilot);
+loadPilot();
 })();

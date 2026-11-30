@@ -11,8 +11,9 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> Phoenix Off Market</a>
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">✳</span> Phoenix Off Market</a>
     <div class="top-actions">
+      <button id="pilot" class="text-button" type="button" hidden>Historical sales</button>
       <button id="demo" class="text-button" type="button" hidden>Show demo</button>
       <button id="import-button" class="import-button" type="button">Import research <span aria-hidden="true">↗</span></button>
       <input id="import-file" type="file" accept=".json,application/json" hidden>
@@ -21,20 +22,21 @@
   <main>
     <section class="intro" aria-labelledby="title">
       <div class="location">PHOENIX, ARIZONA</div>
-      <h1 id="title">Commercial opportunities</h1>
-      <p>Screen low-rate purchases against recorded loan, tax, and ownership evidence.</p>
+      <h1 id="title">Warehouse pricing study</h1>
+      <p id="subtitle">Historical sale prices in Phoenix ZIP 85043.</p>
     </section>
     <div class="data-banner">
-      <span id="mode" class="mode">Demo data</span>
-      <span id="dataset-note">Fictional parcels and evidence</span>
+      <span id="mode" class="mode">Historical sales</span>
+      <span id="dataset-note">Maricopa County public records</span>
       <span id="error" role="alert"></span>
     </div>
+    <section id="pricing-summary" class="details"></section>
     <section class="workspace" aria-label="Property research workspace">
       <div class="results-panel">
         <div class="filters">
           <label for="search">Search properties</label>
           <input type="search" id="search" placeholder="Address, owner, or parcel number">
-          <div class="filter-row">
+          <div class="filter-row" id="research-filters">
             <label>Property type<select id="type"><option value="">All types</option></select></label>
             <label>Listing status<select id="listing">
               <option value="research">Exclude active listings</option>
@@ -44,7 +46,7 @@
             </select></label>
           </div>
         </div>
-        <div class="results-header"><h2>Ranked parcels</h2><span id="count" aria-live="polite"></span></div>
+        <div class="results-header"><h2 id="results-title">Subject and comparables</h2><span id="count" aria-live="polite"></span></div>
         <ul id="results" class="results"></ul>
       </div>
       <div class="map-panel">

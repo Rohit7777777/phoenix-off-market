@@ -103,9 +103,9 @@ export function createMap(element, tiles, pins, onSelect) {
 
   return {
     zoom: changeZoom,
-    reset() {
-      zoom = phoenix.zoom;
-      center = project(phoenix.lat, phoenix.lon, zoom);
+    reset(view = phoenix) {
+      zoom = view.zoom;
+      center = project(view.lat, view.lon, zoom);
       render();
     },
     show(properties, selectedApn, focus = false) {
@@ -123,8 +123,8 @@ export function createMap(element, tiles, pins, onSelect) {
         const marker = document.createElement("button");
         marker.type = "button";
         marker.className = "pin";
-        marker.textContent = row.score;
-        marker.setAttribute("aria-label", row.address + ", research score " + row.score);
+        marker.textContent = row.markerLabel ?? row.score;
+        marker.setAttribute("aria-label", row.address + ", " + (row.role ?? ("research score " + row.score)));
         marker.addEventListener("click", () => onSelect(row.apn));
         markers.set(row.apn, marker);
         pins.append(marker);

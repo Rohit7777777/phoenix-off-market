@@ -1,6 +1,6 @@
 # Phoenix Off Market
 
-A local commercial property research tool for the City of Phoenix. The map starts with six fictional parcels. Browse the ranked list, filter by property type or listing status, and select a property to see the owner of record, transfer history, evidence links, and points behind the score.
+A local commercial property research tool for the City of Phoenix. The map opens with the real 20 S 48th Ave historical pricing case and three earlier sales. Select a pin for its transaction and county sources. Show demo opens the fictional opportunity-ranking dataset. Browse the ranked list, filter by property type or listing status, and select a property to see the owner of record, transfer history, evidence links, and points behind the score.
 
 ## Run it on Windows
 
@@ -67,4 +67,4 @@ Scores are an explainable research priority from 0 to 100. The weights and revie
 
 Start with `scripts/import_records.py` to see how CSVs and geography connect, then `src/model.mjs` for the screening rules. `src/app.mjs` handles interactions and explains each score. `src/map.mjs` places parcel coordinates on map tiles. After editing any source module, run `python scripts/build_browser.py` to refresh the browser script. Run the scoring regression checks with `node --test`.
 
-When deploying, serve `index.html` and `src/` as static assets. Keep real research files outside the deployed directory. The sample data is the only dataset bundled with the application.
+When deploying, serve `index.html` and `src/` as static assets. Keep real research files outside the deployed directory. The four historical transactions and fictional demo are bundled with the application.
