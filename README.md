@@ -1,3 +1,10 @@
+---
+title: Phoenix Off Market
+sdk: static
+app_file: index.html
+short_description: Phoenix warehouse sales and comparable pricing analysis
+---
+
 # Phoenix Off Market
 
 A local commercial property research tool for the City of Phoenix. The map opens with the real 20 S 48th Ave historical pricing case and three earlier sales. Select a pin for its transaction and county sources. Show demo opens the fictional opportunity-ranking dataset. Browse the ranked list, filter by property type or listing status, and select a property to see the owner of record, transfer history, evidence links, and points behind the score.
