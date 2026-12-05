@@ -36,6 +36,10 @@
         <div class="filters">
           <label for="search">Search properties</label>
           <input type="search" id="search" placeholder="Address, owner, or parcel number">
+          <div class="filter-row" id="sale-filters">
+            <label>Sale year<select id="sale-year"><option value="">All years</option></select></label>
+            <label>Collection<select id="collection"><option value="all">All historical sales</option><option value="case">Four-sale walkthrough</option></select></label>
+          </div>
           <div class="filter-row" id="research-filters">
             <label>Property type<select id="type"><option value="">All types</option></select></label>
             <label>Listing status<select id="listing">
@@ -50,7 +54,7 @@
         <ul id="results" class="results"></ul>
       </div>
       <div class="map-panel">
-        <div class="map-header"><h2>Property map</h2><button type="button" id="reset-map">Reset view</button></div>
+        <div class="map-header"><h2>Property map</h2><button type="button" id="tilt" aria-pressed="true">3D view</button><button type="button" id="reset-map">Reset view</button></div>
         <div id="map" tabindex="0" role="region" aria-label="Phoenix map. Use arrow keys to pan and plus or minus to zoom.">
           <div id="tiles" aria-hidden="true"></div>
           <div id="pins"></div>
@@ -60,6 +64,7 @@
           </div>
           <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
         </div>
+        <p class="map-legend" id="height-key">Column height shows sale price per sq ft. Select a column for the recorded sale.</p>
         <article id="details" class="details" aria-label="Selected property"></article>
       </div>
     </section>

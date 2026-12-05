@@ -205,6 +205,476 @@ const pilotSales = [
     "lon": -112.158514
   }
 ];
+const additionalSales = [
+  {
+    "apn": "20906174",
+    "address": "2025 W QUAIL AVE",
+    "zipcode": "85027",
+    "sale_month": "2026-07",
+    "price": 9050000,
+    "deed": "260492989",
+    "area": 23505,
+    "year": "2015",
+    "psf": 385.02,
+    "lon": -112.104399,
+    "lat": 33.677899
+  },
+  {
+    "apn": "10802039C",
+    "address": "3615 N 34TH AVE",
+    "zipcode": "85017",
+    "sale_month": "2026-07",
+    "price": 1600000,
+    "deed": "260486390",
+    "area": 9888,
+    "year": "1966",
+    "psf": 161.81,
+    "lon": -112.131628,
+    "lat": 33.490619
+  },
+  {
+    "apn": "21305932",
+    "address": "875 E SALTER DR",
+    "zipcode": "85024",
+    "sale_month": "2026-05",
+    "price": 5000000,
+    "deed": "260384376",
+    "area": 12368,
+    "year": "2018",
+    "psf": 404.27,
+    "lon": -112.062472,
+    "lat": 33.681105
+  },
+  {
+    "apn": "10805048",
+    "address": "3312 N 28TH AVE",
+    "zipcode": "85017",
+    "sale_month": "2026-05",
+    "price": 1230000,
+    "deed": "260390740",
+    "area": 7050,
+    "year": "1959",
+    "psf": 174.47,
+    "lon": -112.119653,
+    "lat": 33.486541
+  },
+  {
+    "apn": "20902459",
+    "address": "23320 N 18TH DR",
+    "zipcode": "85027",
+    "sale_month": "2026-02",
+    "price": 3750000,
+    "deed": "260195495",
+    "area": 11533,
+    "year": "2014",
+    "psf": 325.15,
+    "lon": -112.098645,
+    "lat": 33.697025
+  },
+  {
+    "apn": "10908028",
+    "address": "1502 N 29TH AVE",
+    "zipcode": "85009",
+    "sale_month": "2025-01",
+    "price": 1985000,
+    "deed": "250263508",
+    "area": 9120,
+    "year": "1980",
+    "psf": 217.65,
+    "lon": -112.121868,
+    "lat": 33.464968
+  },
+  {
+    "apn": "12208013",
+    "address": "3929 E ANNE ST",
+    "zipcode": "85040",
+    "sale_month": "2024-11",
+    "price": 1300000,
+    "deed": "250012899",
+    "area": 5000,
+    "year": "2002",
+    "psf": 260.0,
+    "lon": -111.996512,
+    "lat": 33.41248
+  },
+  {
+    "apn": "11209173",
+    "address": "1730 W BUCHANAN ST",
+    "zipcode": "85007",
+    "sale_month": "2024-11",
+    "price": 2975000,
+    "deed": "240671160",
+    "area": 13600,
+    "year": "1998",
+    "psf": 218.75,
+    "lon": -112.097068,
+    "lat": 33.443631
+  },
+  {
+    "apn": "12121019",
+    "address": "21 S 32ND ST",
+    "zipcode": "85034",
+    "sale_month": "2024-10",
+    "price": 810000,
+    "deed": "240692564",
+    "area": 5345,
+    "year": "1954",
+    "psf": 151.54,
+    "lon": -112.012569,
+    "lat": 33.44729
+  },
+  {
+    "apn": "20906128",
+    "address": "2031 W LONE CACTUS DR",
+    "zipcode": "85027",
+    "sale_month": "2024-09",
+    "price": 4010000,
+    "deed": "240664094",
+    "area": 14577,
+    "year": "1997",
+    "psf": 275.09,
+    "lon": -112.10336,
+    "lat": 33.67965
+  },
+  {
+    "apn": "12272085",
+    "address": "4802 S 35TH ST",
+    "zipcode": "85040",
+    "sale_month": "2024-06",
+    "price": 1989750,
+    "deed": "240295766",
+    "area": 9059,
+    "year": "1984",
+    "psf": 219.64,
+    "lon": -112.007505,
+    "lat": 33.403048
+  },
+  {
+    "apn": "15512182",
+    "address": "4630 N 12TH ST",
+    "zipcode": "85014",
+    "sale_month": "2024-05",
+    "price": 1170000,
+    "deed": "240427481",
+    "area": 8889,
+    "year": "1952",
+    "psf": 131.62,
+    "lon": -112.056597,
+    "lat": 33.504691
+  },
+  {
+    "apn": "10616137A",
+    "address": "25 N 43RD AVE",
+    "zipcode": "85009",
+    "sale_month": "2024-05",
+    "price": 2650000,
+    "deed": "240400881",
+    "area": 14607,
+    "year": "1986",
+    "psf": 181.42,
+    "lon": -112.151241,
+    "lat": 33.448464
+  },
+  {
+    "apn": "21305949",
+    "address": "880 E LONE CACTUS DR",
+    "zipcode": "85024",
+    "sale_month": "2024-03",
+    "price": 4800000,
+    "deed": "240228138",
+    "area": 12377,
+    "year": "2015",
+    "psf": 387.82,
+    "lon": -112.062506,
+    "lat": 33.680445
+  },
+  {
+    "apn": "11050038C",
+    "address": "2244 N 23RD DR",
+    "zipcode": "85009",
+    "sale_month": "2023-10",
+    "price": 1200000,
+    "deed": "230614390",
+    "area": 7480,
+    "year": "1978",
+    "psf": 160.43,
+    "lon": -112.110403,
+    "lat": 33.472715
+  },
+  {
+    "apn": "12208043A",
+    "address": "3846 E ILLINI ST",
+    "zipcode": "85040",
+    "sale_month": "2023-09",
+    "price": 2800000,
+    "deed": "230466891",
+    "area": 11306,
+    "year": "1990",
+    "psf": 247.66,
+    "lon": -111.997847,
+    "lat": 33.412116
+  },
+  {
+    "apn": "12272055",
+    "address": "3535 E BROADWAY RD",
+    "zipcode": "85040",
+    "sale_month": "2023-07",
+    "price": 930000,
+    "deed": "230466904",
+    "area": 5892,
+    "year": "1980",
+    "psf": 157.84,
+    "lon": -112.00481,
+    "lat": 33.406692
+  },
+  {
+    "apn": "10809005",
+    "address": "3112 W VIRGINIA AVE",
+    "zipcode": "85009",
+    "sale_month": "2022-12",
+    "price": 1450000,
+    "deed": "230127483",
+    "area": 8400,
+    "year": "1977",
+    "psf": 172.62,
+    "lon": -112.126402,
+    "lat": 33.477189
+  },
+  {
+    "apn": "12217007Q",
+    "address": "2929 E JONES AVE",
+    "zipcode": "85040",
+    "sale_month": "2022-11",
+    "price": 1400000,
+    "deed": "230062196",
+    "area": 8190,
+    "year": "1987",
+    "psf": 170.94,
+    "lon": -112.017736,
+    "lat": 33.410193
+  },
+  {
+    "apn": "12274124",
+    "address": "5017 S 36TH ST",
+    "zipcode": "85040",
+    "sale_month": "2022-07",
+    "price": 1425000,
+    "deed": "220771396",
+    "area": 6854,
+    "year": "1985",
+    "psf": 207.91,
+    "lon": -112.003592,
+    "lat": 33.40024
+  },
+  {
+    "apn": "12036094C",
+    "address": "2609 N 24TH ST",
+    "zipcode": "85008",
+    "sale_month": "2022-05",
+    "price": 1200000,
+    "deed": "220504462",
+    "area": 7273,
+    "year": "1971",
+    "psf": 164.99,
+    "lon": -112.029619,
+    "lat": 33.476066
+  },
+  {
+    "apn": "12223004",
+    "address": "2730 E JONES AVE",
+    "zipcode": "85040",
+    "sale_month": "2022-02",
+    "price": 2200000,
+    "deed": "220357795",
+    "area": 15872,
+    "year": "2000",
+    "psf": 138.61,
+    "lon": -112.022556,
+    "lat": 33.410988
+  },
+  {
+    "apn": "12219004N",
+    "address": "2808 E ILLINI ST",
+    "zipcode": "85040",
+    "sale_month": "2022-01",
+    "price": 1100000,
+    "deed": "220235831",
+    "area": 7560,
+    "year": "1981",
+    "psf": 145.5,
+    "lon": -112.020623,
+    "lat": 33.412824
+  },
+  {
+    "apn": "11042009",
+    "address": "2644 N 24TH AVE",
+    "zipcode": "85009",
+    "sale_month": "2022-01",
+    "price": 850000,
+    "deed": "220130269",
+    "area": 5000,
+    "year": "1972",
+    "psf": 170.0,
+    "lon": -112.110339,
+    "lat": 33.478273
+  },
+  {
+    "apn": "21308161",
+    "address": "1030 E LONE CACTUS DR",
+    "zipcode": "85024",
+    "sale_month": "2021-11",
+    "price": 3000000,
+    "deed": "211358229",
+    "area": 15800,
+    "year": "2014",
+    "psf": 189.87,
+    "lon": -112.059945,
+    "lat": 33.681417
+  },
+  {
+    "apn": "20902472",
+    "address": "23275 N 19TH AVE",
+    "zipcode": "85027",
+    "sale_month": "2021-11",
+    "price": 2685000,
+    "deed": "211333410",
+    "area": 13793,
+    "year": "2017",
+    "psf": 194.66,
+    "lon": -112.099378,
+    "lat": 33.696534
+  },
+  {
+    "apn": "12268020",
+    "address": "5710 S 32ND ST",
+    "zipcode": "85040",
+    "sale_month": "2021-11",
+    "price": 2054000,
+    "deed": "211373453",
+    "area": 12340,
+    "year": "2007",
+    "psf": 166.45,
+    "lon": -112.013238,
+    "lat": 33.395162
+  },
+  {
+    "apn": "12212052",
+    "address": "3518 E WOOD ST",
+    "zipcode": "85040",
+    "sale_month": "2021-11",
+    "price": 2500000,
+    "deed": "211363686",
+    "area": 18892,
+    "year": "2001",
+    "psf": 132.33,
+    "lon": -112.00513,
+    "lat": 33.409385
+  },
+  {
+    "apn": "10811025",
+    "address": "2801 N 37TH AVE",
+    "zipcode": "85009",
+    "sale_month": "2021-09",
+    "price": 871250,
+    "deed": "211041744",
+    "area": 9076,
+    "year": "1987",
+    "psf": 95.99,
+    "lon": -112.138219,
+    "lat": 33.479143
+  },
+  {
+    "apn": "10329024A",
+    "address": "5140 W VAN BUREN ST",
+    "zipcode": "85043",
+    "sale_month": "2021-07",
+    "price": 1625000,
+    "deed": "211030153",
+    "area": 11656,
+    "year": "1980",
+    "psf": 139.41,
+    "lon": -112.170947,
+    "lat": 33.451757
+  },
+  {
+    "apn": "11310006C",
+    "address": "319 E PIONEER ST",
+    "zipcode": "85040",
+    "sale_month": "2021-06",
+    "price": 810000,
+    "deed": "210641855",
+    "area": 6000,
+    "year": "1974",
+    "psf": 135.0,
+    "lon": -112.068297,
+    "lat": 33.417134
+  },
+  {
+    "apn": "10420013B",
+    "address": "5450 W BUCKEYE RD",
+    "zipcode": "85043",
+    "sale_month": "2021-06",
+    "price": 7901800,
+    "deed": "211379580",
+    "area": 65772,
+    "year": "2021",
+    "psf": 120.14,
+    "lon": -112.1772,
+    "lat": 33.437702
+  },
+  {
+    "apn": "21305982A",
+    "address": "900 E LONE CACTUS DR",
+    "zipcode": "85024",
+    "sale_month": "2021-04",
+    "price": 1987500,
+    "deed": "211377595",
+    "area": 15390,
+    "year": "2021",
+    "psf": 129.14,
+    "lon": -112.061931,
+    "lat": 33.680449
+  },
+  {
+    "apn": "12272025",
+    "address": "3440 E ROESER RD",
+    "zipcode": "85040",
+    "sale_month": "2021-02",
+    "price": 1846314,
+    "deed": "210368317",
+    "area": 13931,
+    "year": "1985",
+    "psf": 132.53,
+    "lon": -112.007443,
+    "lat": 33.400151
+  },
+  {
+    "apn": "12164003",
+    "address": "2610 E WASHINGTON ST",
+    "zipcode": "85034",
+    "sale_month": "2021-02",
+    "price": 650000,
+    "deed": "210782530",
+    "area": 10410,
+    "year": "1958",
+    "psf": 62.44,
+    "lon": -112.025485,
+    "lat": 33.448787
+  },
+  {
+    "apn": "12203106",
+    "address": "3411 E HARBOUR DR",
+    "zipcode": "85034",
+    "sale_month": "2021-01",
+    "price": 5212100,
+    "deed": "210361457",
+    "area": 34456,
+    "year": "1989",
+    "psf": 151.27,
+    "lon": -112.007979,
+    "lat": 33.418988
+  }
+];
 const tileSize = 256;
 const tileUrl = "https://tile.openstreetmap.org";
 const phoenix = { lat: 33.515, lon: -112.078, zoom: 11 };
@@ -221,6 +691,8 @@ function createMap(element, tiles, pins, onSelect) {
   let rows = [];
   let selected;
   let drag;
+  let tilted = false;
+  const tiltScale = Math.cos(Math.PI / 4);
   const visibleTiles = new Map();
   const markers = new Map();
 
@@ -229,10 +701,11 @@ function createMap(element, tiles, pins, onSelect) {
     const height = element.clientHeight;
     const left = center.x - width / 2;
     const top = center.y - height / 2;
+    const extra = tilted ? height * (1 / tiltScale - 1) / 2 : 0;
     const needed = new Set();
     const extent = 2 ** zoom;
     for (let x = Math.max(0, Math.floor(left / tileSize)); x < Math.min(extent, Math.ceil((left + width) / tileSize)); x++) {
-      for (let y = Math.max(0, Math.floor(top / tileSize)); y < Math.min(extent, Math.ceil((top + height) / tileSize)); y++) {
+      for (let y = Math.max(0, Math.floor((top - extra) / tileSize)); y < Math.min(extent, Math.ceil((top + height + extra) / tileSize)); y++) {
         const key = zoom + "/" + x + "/" + y;
         needed.add(key);
         if (!visibleTiles.has(key)) {
@@ -260,7 +733,7 @@ function createMap(element, tiles, pins, onSelect) {
       const point = project(row.lat, row.lon, zoom);
       const x = point.x - left;
       const y = point.y - top;
-      marker.hidden = x < 0 || y < 0 || x > width || y > height;
+      marker.hidden = x < 0 || y < -extra || x > width || y > height + extra;
       marker.style.left = x + "px";
       marker.style.top = y + "px";
       marker.setAttribute("aria-pressed", String(row.apn === selected));
@@ -287,7 +760,7 @@ function createMap(element, tiles, pins, onSelect) {
   });
   element.addEventListener("pointermove", event => {
     if (drag?.id === event.pointerId) {
-      pan(drag.center.x + drag.x - event.clientX, drag.center.y + drag.y - event.clientY);
+      pan(drag.center.x + drag.x - event.clientX, drag.center.y + (drag.y - event.clientY) / (tilted ? tiltScale : 1));
     }
   });
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
@@ -310,6 +783,21 @@ function createMap(element, tiles, pins, onSelect) {
 
   return {
     zoom: changeZoom,
+    setTilt(active) {
+      tilted = active;
+      element.classList.toggle("tilted", active);
+      render();
+    },
+    fit(properties) {
+      const points = properties.map(row => project(row.lat, row.lon, 0));
+      const xs = points.map(p => p.x), ys = points.map(p => p.y);
+      const left = Math.min(...xs), right = Math.max(...xs);
+      const top = Math.min(...ys), bottom = Math.max(...ys);
+      const scale = Math.min(Math.max(1, element.clientWidth - 70) / Math.max(right - left, .00001),
+        Math.max(1, element.clientHeight - 160) / Math.max(bottom - top, .00001));
+      zoom = Math.max(8, Math.min(15, Math.floor(Math.log2(scale))));
+      pan((left + right) / 2 * 2 ** zoom, (top + bottom) / 2 * 2 ** zoom);
+    },
     reset(view = phoenix) {
       zoom = view.zoom;
       center = project(view.lat, view.lon, zoom);
@@ -330,7 +818,20 @@ function createMap(element, tiles, pins, onSelect) {
         const marker = document.createElement("button");
         marker.type = "button";
         marker.className = "pin";
-        marker.textContent = row.markerLabel ?? row.score;
+        const label = document.createElement("span");
+        label.textContent = row.markerLabel ?? row.score;
+        marker.append(label);
+        if (Number.isFinite(row.psf)) {
+          marker.title = row.address + " · $" + row.psf.toFixed(2) + "/sq ft";
+          marker.setAttribute("aria-description", marker.title);
+          marker.style.setProperty("--column-height", (row.psf * 0.27) + "px");
+          for (const side of ["front", "side", "cap"]) {
+            const face = document.createElement("i");
+            face.className = "face " + side;
+            face.setAttribute("aria-hidden", "true");
+            marker.append(face);
+          }
+        }
         marker.setAttribute("aria-label", row.address + ", " + (row.role ?? ("research score " + row.score)));
         marker.addEventListener("click", () => onSelect(row.apn));
         markers.set(row.apn, marker);
@@ -359,6 +860,21 @@ const caseRows = pilotSales.map((sale, index) => ({
   ...sale, role: index ? "Comparable " + index : "Subject",
   markerLabel: index ? "C" + index : "S",
 }));
+const historicalRows = [...caseRows, ...additionalSales.map(sale => ({
+  ...sale, role: "Historical sale", markerLabel: "$" + Math.round(sale.psf),
+}))];
+const saleYears = [...new Set(historicalRows.map(row => row.sale_month.slice(0, 4)))].sort().reverse();
+for (const year of saleYears) id("sale-year").add(new Option(year, year));
+let tilted = true;
+function resetView() {
+  if (historical && visible.length) map.fit(visible);
+  else map.reset(historical ? pilotView : undefined);
+}
+function updateTilt() {
+  map.setTilt(historical && tilted);
+  id("tilt").setAttribute("aria-pressed", String(tilted));
+  id("height-key").hidden = !historical || !tilted;
+}
 let ranked = [];
 let visible = [];
 let selected;
@@ -452,7 +968,9 @@ function select(apn, focusMap = false) {
 function render() {
   const query = search.value.trim().toLowerCase();
   const option = listing.value;
-  visible = historical ? caseRows.filter(row => [row.address, row.apn, row.role].some(value => value.toLowerCase().includes(query))) : ranked.filter(row => (!type.value || row.type === type.value)
+  visible = historical ? historicalRows.filter(row => (!id("sale-year").value || row.sale_month.startsWith(id("sale-year").value))
+    && (id("collection").value !== "case" || row.role !== "Historical sale")
+    && [row.address, row.apn, row.role].some(value => value.toLowerCase().includes(query))) : ranked.filter(row => (!type.value || row.type === type.value)
     && (option === "all" || (option === "research" && row.listing !== "listed")
       || (option === "checked" && row.listing === "not_found") || row.listing === option)
     && [row.address, row.owner, row.apn].some(value => value.toLowerCase().includes(query)));
@@ -483,12 +1001,15 @@ function render() {
 
 function setMode(useHistorical) {
   historical = useHistorical;
+  id("sale-filters").hidden = !historical;
+  id("tilt").hidden = !historical;
+  updateTilt();
   id("pilot").hidden = historical;
   id("research-filters").hidden = historical;
   id("pricing-summary").hidden = !historical;
-  id("results-title").textContent = historical ? "Subject and comparables" : "Ranked parcels";
+  id("results-title").textContent = historical ? "Historical transactions" : "Ranked parcels";
   id("title").textContent = historical ? "Warehouse pricing study" : "Commercial opportunities";
-  id("subtitle").textContent = historical ? "Historical sale prices in Phoenix ZIP 85043." : "Screen low-rate purchases against recorded loan, tax, and ownership evidence.";
+  id("subtitle").textContent = historical ? "Explore recorded Phoenix sales and compare prices per square foot." : "Screen low-rate purchases against recorded loan, tax, and ownership evidence.";
   search.placeholder = historical ? "Address, parcel number, or role" : "Address, owner, or parcel number";
 }
 
@@ -497,7 +1018,7 @@ function loadPilot() {
   setMode(true);
   id("demo").hidden = false;
   id("mode").textContent = "Historical sales";
-  id("dataset-note").textContent = "Four county transactions · Records reviewed November 29, 2026";
+  id("dataset-note").textContent = historicalRows.length + " county transactions · Parcel locations matched by APN and address";
   id("error").textContent = "";
   const [subject, ...comps] = caseRows;
   const rates = comps.map(sale => sale.price / sale.area).sort((a, b) => a - b);
@@ -509,8 +1030,10 @@ function loadPilot() {
   search.value = "";
   selected = subject.apn;
   map.show([]);
-  map.reset(pilotView);
+  id("collection").value = "all";
+  id("sale-year").value = "";
   render();
+  resetView();
 }
 
 function load(dataset, isDemo = false) {
@@ -547,7 +1070,11 @@ fileInput.addEventListener("change", async () => {
 id("demo").addEventListener("click", () => { importGeneration++; load(demo, true); });
 id("zoom-in").addEventListener("click", () => map.zoom(1));
 id("zoom-out").addEventListener("click", () => map.zoom(-1));
-id("reset-map").addEventListener("click", () => map.reset(historical ? pilotView : undefined));
+id("reset-map").addEventListener("click", resetView);
+id("tilt").addEventListener("click", () => { tilted = !tilted; updateTilt(); });
+for (const control of ["sale-year", "collection"]) {
+  id(control).addEventListener("change", () => { render(); resetView(); });
+}
 search.addEventListener("input", render);
 type.addEventListener("change", render);
 listing.addEventListener("change", render);

@@ -86,3 +86,21 @@ h2 { font-size: 1rem; }
   .brand { gap: .35rem; }
   .detail-grid { grid-template-columns: 1fr 1fr; }
 }
+
+.map-legend { font-size: .82rem; color: var(--muted); padding: .6rem 1rem; margin: 0; border-top: 1px solid var(--line); }
+#tilt[aria-pressed="true"] { color: var(--pine); font-weight: 750; }
+.face { display: none; }
+.tilted #tiles, .tilted #pins { transform: rotateX(45deg); }
+.tilted #pins, .tilted .pin { transform-style: preserve-3d; }
+.tilted .pin, .tilted .pin[aria-pressed="true"] {
+  min-width: 16px; width: 16px; height: 16px; padding: 0; border: 0;
+  background: #224634; border-radius: 0; transform: translate(-50%, -50%) rotateZ(-25deg);
+}
+.tilted .pin span { display: none; }
+.tilted .face { display: block; position: absolute; pointer-events: auto; }
+.tilted .front { width: 16px; height: var(--column-height); top: 100%; left: 0; transform-origin: top; transform: rotateX(90deg); background: #35785a; }
+.tilted .side { width: var(--column-height); height: 16px; left: 0; top: 0; transform-origin: left; transform: rotateY(-90deg); background: #21533e; }
+.tilted .cap { inset: 0; transform: translateZ(var(--column-height)); background: #80b392; }
+.tilted .pin[aria-pressed="true"] .front, .tilted .pin:hover .front { background: #ba672f; }
+.tilted .pin[aria-pressed="true"] .side { background: #874721; }
+.tilted .pin[aria-pressed="true"] .cap { background: #efb16e; }

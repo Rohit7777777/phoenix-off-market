@@ -1,3 +1,4 @@
+import { additionalSales } from "./sales.mjs";
 import { pilotSales } from "./pilot.mjs";
 import { demo } from "./demo.mjs";
 import { evidenceTypes, rankDataset, validateDataset } from "./model.mjs";
@@ -19,6 +20,21 @@ const caseRows = pilotSales.map((sale, index) => ({
   ...sale, role: index ? "Comparable " + index : "Subject",
   markerLabel: index ? "C" + index : "S",
 }));
+const historicalRows = [...caseRows, ...additionalSales.map(sale => ({
+  ...sale, role: "Historical sale", markerLabel: "$" + Math.round(sale.psf),
+}))];
+const saleYears = [...new Set(historicalRows.map(row => row.sale_month.slice(0, 4)))].sort().reverse();
+for (const year of saleYears) id("sale-year").add(new Option(year, year));
+let tilted = true;
+function resetView() {
+  if (historical && visible.length) map.fit(visible);
+  else map.reset(historical ? pilotView : undefined);
+}
+function updateTilt() {
+  map.setTilt(historical && tilted);
+  id("tilt").setAttribute("aria-pressed", String(tilted));
+  id("height-key").hidden = !historical || !tilted;
+}
 let ranked = [];
 let visible = [];
 let selected;
@@ -112,7 +128,9 @@ function select(apn, focusMap = false) {
 function render() {
   const query = search.value.trim().toLowerCase();
   const option = listing.value;
-  visible = historical ? caseRows.filter(row => [row.address, row.apn, row.role].some(value => value.toLowerCase().includes(query))) : ranked.filter(row => (!type.value || row.type === type.value)
+  visible = historical ? historicalRows.filter(row => (!id("sale-year").value || row.sale_month.startsWith(id("sale-year").value))
+    && (id("collection").value !== "case" || row.role !== "Historical sale")
+    && [row.address, row.apn, row.role].some(value => value.toLowerCase().includes(query))) : ranked.filter(row => (!type.value || row.type === type.value)
     && (option === "all" || (option === "research" && row.listing !== "listed")
       || (option === "checked" && row.listing === "not_found") || row.listing === option)
     && [row.address, row.owner, row.apn].some(value => value.toLowerCase().includes(query)));
@@ -143,12 +161,15 @@ function render() {
 
 function setMode(useHistorical) {
   historical = useHistorical;
+  id("sale-filters").hidden = !historical;
+  id("tilt").hidden = !historical;
+  updateTilt();
   id("pilot").hidden = historical;
   id("research-filters").hidden = historical;
   id("pricing-summary").hidden = !historical;
-  id("results-title").textContent = historical ? "Subject and comparables" : "Ranked parcels";
+  id("results-title").textContent = historical ? "Historical transactions" : "Ranked parcels";
   id("title").textContent = historical ? "Warehouse pricing study" : "Commercial opportunities";
-  id("subtitle").textContent = historical ? "Historical sale prices in Phoenix ZIP 85043." : "Screen low-rate purchases against recorded loan, tax, and ownership evidence.";
+  id("subtitle").textContent = historical ? "Explore recorded Phoenix sales and compare prices per square foot." : "Screen low-rate purchases against recorded loan, tax, and ownership evidence.";
   search.placeholder = historical ? "Address, parcel number, or role" : "Address, owner, or parcel number";
 }
 
@@ -157,7 +178,7 @@ function loadPilot() {
   setMode(true);
   id("demo").hidden = false;
   id("mode").textContent = "Historical sales";
-  id("dataset-note").textContent = "Four county transactions · Records reviewed November 29, 2026";
+  id("dataset-note").textContent = historicalRows.length + " county transactions · Parcel locations matched by APN and address";
   id("error").textContent = "";
   const [subject, ...comps] = caseRows;
   const rates = comps.map(sale => sale.price / sale.area).sort((a, b) => a - b);
@@ -169,8 +190,10 @@ function loadPilot() {
   search.value = "";
   selected = subject.apn;
   map.show([]);
-  map.reset(pilotView);
+  id("collection").value = "all";
+  id("sale-year").value = "";
   render();
+  resetView();
 }
 
 function load(dataset, isDemo = false) {
@@ -207,7 +230,11 @@ fileInput.addEventListener("change", async () => {
 id("demo").addEventListener("click", () => { importGeneration++; load(demo, true); });
 id("zoom-in").addEventListener("click", () => map.zoom(1));
 id("zoom-out").addEventListener("click", () => map.zoom(-1));
-id("reset-map").addEventListener("click", () => map.reset(historical ? pilotView : undefined));
+id("reset-map").addEventListener("click", resetView);
+id("tilt").addEventListener("click", () => { tilted = !tilted; updateTilt(); });
+for (const control of ["sale-year", "collection"]) {
+  id(control).addEventListener("change", () => { render(); resetView(); });
+}
 search.addEventListener("input", render);
 type.addEventListener("change", render);
 listing.addEventListener("change", render);
